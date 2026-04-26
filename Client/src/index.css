@@ -1,0 +1,489 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --teal: #2ec4a9;
+  --teal-light: #d6f5ef;
+  --teal-dark: #1a9e89;
+  --text: #111827;
+  --muted: #6b7280;
+  --bg: #f8fafb;
+  --white: #ffffff;
+  --card-border: #e5edf0;
+  --badge-bg: #eaf9f6;
+  --badge-text: #1a9e89;
+}
+
+.qm-root {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── NAV ── */
+.qm-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 60px;
+  background: var(--white);
+  border-bottom: 1px solid #eef2f4;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.04);
+}
+
+.qm-logo {
+  font-family: 'Sora', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.5px;
+}
+
+.qm-logo span {
+  color: var(--teal);
+}
+
+.qm-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+}
+
+.qm-nav-links a {
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--muted);
+  transition: color 0.2s;
+}
+
+.qm-nav-links a.active {
+  color: var(--teal);
+}
+
+.qm-nav-links a:hover {
+  color: var(--teal);
+}
+
+.qm-btn-login {
+  background: var(--teal);
+  color: #fff;
+  border: none;
+  padding: 10px 26px;
+  border-radius: 10px;
+  font-family: 'Sora', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+  box-shadow: 0 4px 14px rgba(46, 196, 169, 0.25);
+}
+
+.qm-btn-login:hover {
+  background: var(--teal-dark);
+  transform: translateY(-1px);
+}
+
+/* ── HERO ── */
+.qm-hero {
+  margin: 40px 60px 0;
+  background: linear-gradient(135deg, #e8faf6 0%, #ffffff 55%, #d4f4ed 100%);
+  border-radius: 24px;
+  padding: 70px 60px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  animation: qm-fadeUp 0.7s ease both;
+}
+
+.qm-hero::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 260px;
+  height: 260px;
+  background: radial-gradient(circle, rgba(46, 196, 169, 0.18) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.qm-hero::after {
+  content: '';
+  position: absolute;
+  bottom: -40px;
+  left: -40px;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(46, 196, 169, 0.12) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.qm-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  border: 1px solid rgba(46, 196, 169, 0.25);
+  padding: 5px 14px;
+  border-radius: 30px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+  letter-spacing: 0.3px;
+}
+
+.qm-hero h1 {
+  font-family: 'Sora', sans-serif;
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+  margin-bottom: 18px;
+  position: relative;
+  z-index: 1;
+}
+
+.qm-hero h1 span {
+  color: var(--teal);
+}
+
+.qm-hero p {
+  font-size: 1.05rem;
+  color: var(--muted);
+  max-width: 520px;
+  margin: 0 auto 32px;
+  line-height: 1.65;
+  position: relative;
+  z-index: 1;
+}
+
+.qm-hero-cta {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+.qm-btn-primary {
+  background: var(--teal);
+  color: #fff;
+  border: none;
+  padding: 13px 32px;
+  border-radius: 12px;
+  font-family: 'Sora', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 6px 20px rgba(46, 196, 169, 0.3);
+}
+
+.qm-btn-primary:hover {
+  background: var(--teal-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(46, 196, 169, 0.35);
+}
+
+.qm-btn-outline {
+  background: transparent;
+  color: var(--text);
+  border: 1.5px solid #d1dde0;
+  padding: 13px 32px;
+  border-radius: 12px;
+  font-family: 'Sora', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, transform 0.15s;
+}
+
+.qm-btn-outline:hover {
+  border-color: var(--teal);
+  color: var(--teal);
+  transform: translateY(-2px);
+}
+
+/* ── STATS ── */
+.qm-stats {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  margin: 36px 60px 0;
+  padding: 22px 0;
+  animation: qm-fadeUp 0.8s 0.1s ease both;
+}
+
+.qm-stat {
+  text-align: center;
+}
+
+.qm-stat-num {
+  font-family: 'Sora', sans-serif;
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.5px;
+}
+
+.qm-stat-label {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ── CATEGORIES ── */
+.qm-categories {
+  padding: 40px 60px 10px;
+  animation: qm-fadeUp 0.9s 0.2s ease both;
+}
+
+.qm-section-title {
+  font-family: 'Sora', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.qm-cat-chips {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.qm-chip {
+  padding: 9px 20px;
+  border-radius: 30px;
+  border: 1.5px solid #e0eaec;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: var(--white);
+  color: var(--muted);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.qm-chip:hover,
+.qm-chip.active {
+  background: var(--teal);
+  color: #fff;
+  border-color: var(--teal);
+}
+
+/* ── COURSES ── */
+.qm-courses {
+  padding: 40px 60px 60px;
+  animation: qm-fadeUp 1s 0.3s ease both;
+}
+
+.qm-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.qm-course-count {
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  border: 1px solid rgba(46, 196, 169, 0.22);
+  padding: 5px 16px;
+  border-radius: 30px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.qm-courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 22px;
+}
+
+.qm-course-card {
+  background: var(--white);
+  border: 1.5px solid var(--card-border);
+  border-radius: 20px;
+  padding: 24px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.qm-course-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--teal), #7ee8d8);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.qm-course-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.09);
+  border-color: rgba(46, 196, 169, 0.3);
+}
+
+.qm-course-card:hover::before {
+  opacity: 1;
+}
+
+.qm-card-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.qm-card-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.qm-card-title {
+  font-family: 'Sora', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.qm-card-desc {
+  font-size: 0.875rem;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+.qm-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.qm-meta-tag {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  background: #f4f7f8;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.qm-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #f0f4f5;
+}
+
+.qm-difficulty {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+.diff-beginner {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.diff-intermediate {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.diff-advanced {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.qm-btn-start {
+  background: var(--teal);
+  color: #fff;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 9px;
+  font-family: 'Sora', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.qm-btn-start:hover {
+  background: var(--teal-dark);
+  transform: scale(1.04);
+}
+
+/* ── ANIMATIONS ── */
+@keyframes qm-fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .qm-nav {
+    padding: 16px 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .qm-nav-links {
+    display: none;
+  }
+  .qm-hero {
+    margin: 20px 16px 0;
+    padding: 50px 24px;
+  }
+  .qm-hero h1 {
+    font-size: 2rem;
+  }
+  .qm-stats {
+    gap: 24px;
+    margin: 24px 16px 0;
+    flex-wrap: wrap;
+  }
+  .qm-categories,
+  .qm-courses {
+    padding: 30px 16px;
+  }
+}
