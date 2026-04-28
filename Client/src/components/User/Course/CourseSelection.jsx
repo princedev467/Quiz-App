@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
-import { useGetCourseQuery } from '../Redux/Api/Course.Api';
+import { useGetCourseQuery } from '../../../Redux/Api/Course.Api';
 
 const CourseSelection = () => {
   const navigate = useNavigate();

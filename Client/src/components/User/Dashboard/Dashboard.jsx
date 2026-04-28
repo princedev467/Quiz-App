@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { useGetCourseQuery } from '../Redux/Api/Course.Api';
-import { useGetquizQuery } from '../Redux/Api/Quiz.Api';
+import { useGetCourseQuery } from '../../../Redux/Api/Course.Api';
+import { useGetquizQuery } from '../../../Redux/Api/Quiz.Api';
 
 const Dashboard = () => {
   const { data: courseRes } = useGetCourseQuery();

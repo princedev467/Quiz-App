@@ -1,6 +1,6 @@
 import React from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { useGetQuizByCourseQuery } from '../Redux/Api/Quiz.Api';
+import { useGetQuizByCourseQuery } from '../../../Redux/Api/Quiz.Api';
 
 const SectionList = () => {
   const { courseId } = useParams();

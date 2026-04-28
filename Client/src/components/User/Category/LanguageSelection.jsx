@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { getAllQuiz } from '../Redux/slice/quiz.slice';
+import { getAllQuiz } from '../../../Redux/slice/quiz.slice';
 
 const LanguageSelection = () => {
   const navigate = useNavigate();

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { useGetquizContentQuery } from '../Redux/Api/QuizContent.Api';
+import { useGetquizContentQuery } from '../../../Redux/Api/QuizContent.Api';
 
 const TakeQuiz = () => {
   const { quizId } = useParams();

@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-// import { addRegister, forgetPassword, resetPassword, userCheck, userLogin, userVerify } from '../../Redux/slice/auth.slice';
+import { addRegister, forgetPassword, resetPassword, userCheck, userLogin, userVerify } from '../../Redux/slice/auth.slice';
 import { useNavigate, useParams } from 'react-router-dom';
 import { boolean, object, string } from 'yup';
 import { useFormik } from 'formik';
 import CircularProgress from '@mui/material/CircularProgress';
 import Box from '@mui/material/Box';
-import { userCheck } from '../Redux/slice/auth.slice';
+// import { userCheck } from '../Redux/slice/auth.slice';
 
 function Auth(props) {
 
@@ -14,7 +14,6 @@ function Auth(props) {
   const [otptype, setOtpType] = useState('signup')
   const dispatch = useDispatch()
 
- 
  
   const navigate = useNavigate()
 
@@ -33,8 +32,10 @@ function Auth(props) {
 
   // const { enqueueSnackbar }= useSnackbar();
 
+  // intial value of formik   && yupschema for validation
   if (type === 'signup') {
 
+    // signup
     intialval = {
       name: '',
       email: '',
@@ -42,8 +43,6 @@ function Auth(props) {
       cpassword: '',
       terms: false
     }
-
-
 
     authSchema = {
       name: string().required(),
@@ -55,6 +54,7 @@ function Auth(props) {
 
   } else if (type === 'verifyUser') {
 
+    // verifyotp
     intialval = {
       OTP: ''
     }
@@ -63,6 +63,8 @@ function Auth(props) {
       OTP: string().required()
     }
   } else if (type === 'login') {
+
+    // login
 
     intialval = {
       email: '',
@@ -73,10 +75,11 @@ function Auth(props) {
     authSchema = {
       email: string().email().required(),
       password: string().required(),
-      terms: boolean().required().oneOf([true], 'please select terms & Condition')
-
-    }
+      terms: boolean()
+       }
   } else if (type === 'forgotPassword') {
+
+    //forget password
     intialval = {
       email: '',
 
@@ -87,6 +90,7 @@ function Auth(props) {
 
     }
   } else if (type === 'resetPassword') {
+    // reset passsword
     intialval = {
       password: '',
       cpassword: ''
@@ -106,6 +110,7 @@ function Auth(props) {
     enableReinitialize: true,
     onSubmit: async values => {
       console.log(values);
+      // onsubmit  
       if (type === 'signup') {
         const res = await dispatch(addRegister({...values,role:Instructor?Instructor:'user'}));
 
@@ -151,12 +156,14 @@ function Auth(props) {
 
         }
       } else if (type === 'login') {
+        console.log(values);
+        
         const res = await dispatch(userLogin(values));
 
-          //login type Instructor
-        if (res.type === 'auth/userLogin/fulfilled' && res.payload.role==='Instructor') {
+          //login type admin
+        if (res.type === 'auth/userLogin/fulfilled' && res.payload.role==='admin') {
 
-          navigate('/Instructor_Dashboard');
+          navigate('/admin');
 
             //login type user
         }else  if (res.type === 'auth/userLogin/fulfilled' && res.payload.role==='user') {
@@ -214,7 +221,7 @@ function Auth(props) {
             <h2>Welcome to our largest community</h2>
             <p>Let's learn something new today! 4k+ Students joined us, now it's your turn to elevate your skills.</p>
             
-            <div className="auth-stats">
+            {/* <div className="auth-stats">
               <div className="auth-avatars">
                 <img src="/assets/images/avatar/01.jpg" alt="avatar" />
                 <img src="/assets/images/avatar/02.jpg" alt="avatar" />
@@ -222,7 +229,7 @@ function Auth(props) {
                 <img src="/assets/images/avatar/04.jpg" alt="avatar" />
               </div>
               <p>4k+ Active Students</p>
-            </div>
+            </div> */}
           </div>
         </div>
 

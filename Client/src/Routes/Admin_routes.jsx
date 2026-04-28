@@ -8,8 +8,8 @@ function Admin_routes(props) {
     return (
         <Routes>
             
-                <Route path="language" element={<Language />} />
-                <Route path="content" element={<Content />} />
+                <Route path="/language" element={<Language />} />
+                <Route path="/content" element={<Content />} />
           
         </Routes>
     );

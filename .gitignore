@@ -1,0 +1,12 @@
+
+Client/src/components/Auth.jsx
+Client/src/components/CourseSelection.jsx
+Client/src/components/Dashboard.jsx
+Client/src/components/LanguageSelection.jsx
+Client/src/components/SectionList.jsx
+Client/src/components/TakeQuiz.jsx
+Client/src/components/Admin/AdminLayout.jsx
+Client/src/components/Admin/Content.jsx
+Client/src/components/Admin/Language.jsx
+Client/src/components/Layout/Footer.jsx
+Client/src/components/Layout/Header.jsx
