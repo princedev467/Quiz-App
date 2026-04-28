@@ -10,8 +10,9 @@ import Admin_routes from './Routes/Admin_routes';
 import Private_routes from './Routes/Private_routes';
 import User_routes from './Routes/user_routes';
 import Alert from './components/Alert/Alert';
-import Header from './components/Layout/Header';
+// import Header from './components/Layout/Header';
 import Footer from './components/Layout/Footer';
+import Header from './components/Header/Header';
 
 function App() {
   return (

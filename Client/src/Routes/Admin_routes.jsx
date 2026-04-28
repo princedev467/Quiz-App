@@ -7,11 +7,10 @@ import Content from '../components/Admin/Content';
 function Admin_routes(props) {
     return (
         <Routes>
-            <Route path="/" element={<AdminLayout />}>
-                <Route index element={<Navigate to="language" replace />} />
+            
                 <Route path="language" element={<Language />} />
                 <Route path="content" element={<Content />} />
-            </Route>
+          
         </Routes>
     );
 }

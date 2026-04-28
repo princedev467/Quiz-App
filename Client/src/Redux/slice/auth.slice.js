@@ -19,7 +19,8 @@ export const addRegister = createAsyncThunk(
 
             if (responce.data.success) {
                 console.log("responce.data.data", responce.data.data);
-                dispatch(setAlert({ text: responce.data.message, variant: "success" }))
+                dispatch(setAlert({ text: responce.data.message, variant: "success" }));
+                
                 return responce.data.data
             }
             console.log(responce);
