@@ -1,5 +1,4 @@
-import React from 'react';
-import Auth from '../components/User/Auth';
+import React, { useEffect } from 'react';
 import CourseSelection from '../components/User/Course/CourseSelection';
 import SectionList from '../components/User/Section/SectionList';
 import TakeQuiz from '../components/User/Quiz/TakeQuiz';
@@ -8,9 +7,21 @@ import { Route, Routes } from 'react-router-dom';
 import HomePage from '../components/Home/HomePage';
 import Header from '../components/Header/Header';
 import Footer from '../components/Footer/Footer';
+import Auth from '../components/User/Auth/Auth';
+import { useDispatch, useSelector } from 'react-redux';
+import { userCheck } from '../Redux/slice/auth.slice';
 
 
 function User_routes(props) {
+     const dispatch=useDispatch();
+
+
+     useEffect(() => {
+  
+      dispatch(userCheck())
+    
+    }, []);
+     
     return (
         <div>
          <Header />

@@ -10,11 +10,17 @@ function Header() {
 
     const auth = useSelector(state => state.auth);
 
-    // Current logged in user
+
     const isAuth = auth?.auth;
+
+    
+
+  localStorage.setItem("user", JSON.stringify(auth.auth));
 
     console.log(isAuth);
 
+    
+    
     const navbarData = [
         { name: 'Home', link: '/' },
         { name: 'Dashboard', link: '/dashboard' },
@@ -22,12 +28,6 @@ function Header() {
         { name: 'Leaderboard', link: '/' },
     ];
 
-    const handleLogout = () => {
-
-        dispatch(userLogout(isAuth?._id));
-
-        navigate('/login');
-    };
 
     return (
         <nav className="qm-nav">
@@ -49,23 +49,10 @@ function Header() {
             </ul>
 
             {
-                isAuth ?
-
-                    <button
-                        className="qm-btn-login"
-                        onClick={handleLogout}
-                    >
-                        Log Out
-                    </button>
-
+            isAuth ?
+                <NavLink> <button className="qm-btn-login" onClick={()=>dispatch(userLogout(isAuth._id))}> Log Out</button> </NavLink>
                     :
-
-                    <button
-                        className="qm-btn-login"
-                        onClick={() => navigate('/login')}
-                    >
-                        Login
-                    </button>
+                <NavLink to={'/login'}> <button className="qm-btn-login">Login</button> </NavLink>
             }
 
         </nav>

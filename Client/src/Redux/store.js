@@ -27,5 +27,5 @@ export const confistore = () => {
             ),
     });
     
-    return store;
+    return store
 }

@@ -1,21 +1,32 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import { Navigate, Outlet } from 'react-router-dom';
-import { useSelector } from 'react-redux';
 
-function Private_routes(props) {
-  const auth  = useSelector(state => state.auth);
+function PrivateRouts(props) {
+
+const data = localStorage.getItem("user");
+
+let storeuser = null;
+
+if (data) {
+  storeuser = JSON.parse(data);
+}
   
-  console.log(auth);
-  
-  // Wait for auth to initialize or check if user is admin
-  // If not admin, redirect to home. If not logged in, to login.
-  if (!auth) {
-      return <Navigate to={'/login'} />;
+  // if (isLoading) {
+  //   return <p>---Loading...</p>;
+  // }
+
+  if (storeuser) {
+    if (storeuser?.role === 'admin') {
+      return <Outlet />
+    } else{
+      return <Navigate to={'/'}  />
+    }
+    
+  }else{
+    
+ return <Navigate to={'/Auth'}  />
   }
-  
-  return (
-      auth?.auth?.role === 'admin' ? <Outlet /> : <Navigate to={'/'} />
-  );
 }
 
-export default Private_routes;
+export default PrivateRouts;

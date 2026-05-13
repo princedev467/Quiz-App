@@ -7,7 +7,6 @@ const jwt = require('jsonwebtoken');
 const generateToken = async (_id) => {
 
     try {
-// #swagger.tags = ['user']
         const user = await userModel.findById(_id);
 
         const accessToken = jwt.sign(
@@ -27,7 +26,6 @@ const generateToken = async (_id) => {
 }
 
 const register = async (req, res) => {
-    // #swagger.tags = ['user']
     try {
 
         const { email, password, mobile_no } = req.body
@@ -100,7 +98,6 @@ const register = async (req, res) => {
 }
 
 const userVerify = async (req, res) => {
-    // #swagger.tags = ['user']
     try {
 
         const { email, OTP } = req.body
@@ -135,7 +132,6 @@ const userVerify = async (req, res) => {
 }
 
 const login = async (req, res) => {
-    // #swagger.tags = ['user']
 
     try {
         const { email, password } = req.body
@@ -232,7 +228,6 @@ const login = async (req, res) => {
 
 const GenerateToken = async (req, res) => {
     try {
-        // #swagger.tags = ['user']
         console.log("req.cookies", req.cookies);
 
         const decode = await jwt.verify(req.cookies.refressToken, process.env.REFRESSTOKEN_SECRET)
@@ -268,14 +263,14 @@ const GenerateToken = async (req, res) => {
         const accOpt = {
             httpOnly: true,
             secure: true,
-            sameSite: "None",
+            sameSite: "lax",
             maxAge: 60 * 60 * 1000
         }
 
         const refOpt = {
             httpOnly: true,
             secure: true,
-            sameSite: "None",
+            sameSite: "lax",
             maxAge: 7 * 24 * 60 * 60 * 1000
         }
 
@@ -300,8 +295,6 @@ const GenerateToken = async (req, res) => {
 }
 
 const LogOut = async (req, res) => {
-    // #swagger.tags = ['user']
-
     try {
         const { _id } = req.body
 
@@ -344,7 +337,6 @@ const LogOut = async (req, res) => {
 const forgetPassword = async (req, res) => {
 
     try {
-// #swagger.tags = ['user']
         const { email } = req.body
 
         const existUser = await userModel.findOne({ email })
@@ -401,7 +393,6 @@ const forgetPassword = async (req, res) => {
 
 const checkAuth = async (req, res) => {
     try {
-        // #swagger.tags = ['user']
         const Token = await req.cookies.accessToken || req.header('Authorization')?.replace("Bearer ", "")
 
 
@@ -453,7 +444,6 @@ const checkAuth = async (req, res) => {
 
 const resetPassword = async (req, res) => {
     try {
-// #swagger.tags = ['user']
         const { email, password } = req.body
 
         const existUser = await userModel.findOne({ email })

@@ -1,19 +1,19 @@
 import React from 'react';
 import { Routes, Route, Navigate, BrowserRouter } from 'react-router-dom';
 import { Provider } from 'react-redux';
-
 import { SnackbarProvider } from 'notistack';
-import Auth from './components/User/Auth';
 import LanguageSelection from './components/User/Category/LanguageSelection';
 import './App.css';
 import Admin_routes from './Routes/Admin_routes';
 import Private_routes from './Routes/Private_routes';
 import User_routes from './Routes/user_routes';
 import Alert from './components/Alert/Alert';
-// import Header from './components/Layout/Header';
+import { confistore } from './Redux/store';
+
 
 
 function App() {
+  const store=confistore()
   return (
     <Provider store={store}>
       <SnackbarProvider maxSnack={3}>

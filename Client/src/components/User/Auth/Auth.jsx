@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { addRegister, forgetPassword, resetPassword, userCheck, userLogin, userVerify } from '../../Redux/slice/auth.slice';
+import { addRegister, forgetPassword, resetPassword, userCheck, userLogin, userVerify } from '../../../Redux/slice/auth.slice';
 import { useNavigate, useParams } from 'react-router-dom';
 import { boolean, object, string } from 'yup';
 import { useFormik } from 'formik';
